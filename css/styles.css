@@ -1,0 +1,62 @@
+/* =========================================================
+   ESTILOS PROPIOS
+   Este archivo se carga DESPUÉS de Bootstrap, así que lo que
+   pongas aquí puede sobrescribir sus estilos.
+   ========================================================= */
+
+/* 1. Tipografías (iguales en los dos modos) */
+:root {
+  --fuente-titulos: "DM Serif Display", Serif; 
+  --fuente-texto: "Work Sans";   /* Cambia por la que elijas */
+}
+
+/* 2. Paleta MODO CLARO
+   (valores de ejemplo: paleta A "Taquilla retro") */
+[data-bs-theme="light"] {
+  --color-fondo: #F2E8D5;
+  --color-superficie: #FFFFFF;
+  --color-texto: #1C1A17;
+  --color-principal: #7A1F2B;
+  --color-secundario: #2F5D62;
+  --color-acento: #D9A441;
+}
+
+/* 3. Paleta MODO OSCURO */
+[data-bs-theme="dark"] {
+  --color-fondo: #1C1A17;
+  --color-superficie: #2A2723;
+  --color-texto: #F2E8D5;
+  --color-principal: #C2485A;
+  --color-secundario: #5E9A9F;
+  --color-acento: #D9A441;
+}
+
+/* 4. Conectar tus variables con las de Bootstrap
+   Así los componentes de Bootstrap usan TUS colores */
+[data-bs-theme] {
+  --bs-body-bg: var(--color-fondo);
+  --bs-body-color: var(--color-texto);
+  --bs-body-font-family: var(--fuente-texto);
+}
+
+/* 5. Base (títulos, enlaces) */
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: var(--fuente-titulos);
+}
+
+a {
+  color: var(--color-principal);
+}
+
+/* 6. Header y navegación */
+
+/* 7. Catálogo y tarjetas */
+
+/* 8. Pop-up (detalle no semántico) */
+
+/* 9. Página de detalle (detalle semántico) */
+
+/* 10. Mis listas */
+
+/* 11. Responsive (si Bootstrap no basta) */
