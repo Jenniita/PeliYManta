@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis listas | Nombre de tu app</title>
+  <title>Mis listas | Peli y Manta</title>
+  <link rel="icon" href="img/icono.png">
 
   <script src="js/tema.js"></script>
 
@@ -26,7 +27,7 @@
   <header>
     <nav class="navbar navbar-expand-md">
       <div class="container">
-        <a class="navbar-brand" href="index.html">Nombre de tu app</a>
+        <a class="navbar-brand" href="index.html">Peli y Manta</a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
           aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
@@ -39,7 +40,7 @@
               <a class="nav-link" href="index.html">Catálogo</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="favoritos.html">Mis listas</a>
+              <a class="nav-link active" aria-current="page" href="favoritos.html">Favoritos</a>
             </li>
             <li class="nav-item">
               <button id="btn-tema" class="btn btn-sm btn-outline-secondary" type="button"
@@ -54,55 +55,27 @@
   <!-- ===== CONTENIDO ===== -->
   <main class="container flex-grow-1 py-4">
 
-    <h1 class="mb-4">Mis listas</h1>
+  <h1 class="mb-4">Favoritos</h1>
 
-    <div class="row g-4">
+  <!-- Resumen: se rellena desde JS -->
+  <section id="resumen" class="d-flex flex-wrap gap-4 mb-4" aria-label="Resumen de favoritas">
+    <p class="mb-0">Favoritas: <strong id="total-favoritas">0</strong></p>
+    <p class="mb-0">Puntuación media: <strong id="media-favoritas">–</strong></p>
+  </section>
 
-      <!-- Columna izquierda: selector de listas + crear lista -->
-      <aside class="col-12 col-md-3">
+  <!-- Mensaje cuando no hay favoritas -->
+  <div id="sin-favoritas" class="d-none py-5 text-center">
+    <p class="mb-2">Todavía no tienes favoritas.</p>
+    <a href="index.html" class="btn btn-sm btn-outline-secondary">Ir al catálogo</a>
+  </div>
 
-        <!-- Un solo listener aquí (delegación). Cada botón lleva data-lista -->
-        <nav id="selector-listas" class="nav nav-pills flex-md-column gap-2 mb-4" aria-label="Mis listas">
-          <button class="nav-link active text-start" data-lista="favoritos">
-            Favoritos <span class="badge ms-1" data-contador="favoritos">0</span>
-          </button>
-          <button class="nav-link text-start" data-lista="pendientes">
-            Pendientes <span class="badge ms-1" data-contador="pendientes">0</span>
-          </button>
-          <button class="nav-link text-start" data-lista="vistas">
-            Vistas <span class="badge ms-1" data-contador="vistas">0</span>
-          </button>
-          <!-- Las listas personalizadas se añaden aquí desde JS -->
-        </nav>
+  <!-- Favoritas (pintadas desde JS). Delegación aquí para el botón de quitar -->
+  <section id="lista-favoritas" class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3"
+    aria-label="Mis películas favoritas">
+  </section>
 
-        <!-- Crear lista personalizada -->
-        <form id="form-nueva-lista" class="d-flex flex-column gap-2">
-          <label for="nombre-lista" class="form-label small mb-0">Nueva lista</label>
-          <input type="text" id="nombre-lista" class="form-control form-control-sm"
-            placeholder="Ej.: Para ver con amigos" required maxlength="30">
-          <button type="submit" class="btn btn-sm btn-outline-secondary">Crear lista</button>
-        </form>
-      </aside>
-
-      <!-- Columna derecha: películas de la lista seleccionada -->
-      <section class="col-12 col-md-9" aria-labelledby="titulo-lista">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h2 id="titulo-lista" class="h4 mb-0">Favoritos</h2>
-          <span id="total-lista" class="small"></span>
-        </div>
-
-        <!-- Mensaje cuando la lista está vacía -->
-        <div id="lista-vacia" class="d-none py-5 text-center">
-          <p class="mb-2">Esta lista todavía está vacía.</p>
-          <a href="index.html" class="btn btn-sm btn-outline-secondary">Ir al catálogo</a>
-        </div>
-
-        <!-- Películas de la lista (pintadas desde JS) -->
-        <div id="peliculas-lista" class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3">
-        </div>
-      </section>
-    </div>
-  </main>
+  <!-- RETO PERSONAL (más adelante): listas propias, estadísticas por género... -->
+</main>
 
   <!-- ===== PIE ===== -->
   <footer class="py-3 mt-auto">
@@ -114,7 +87,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script src="js/config.js"></script>
+  
   <script src="js/api.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/favoritos.js"></script>
