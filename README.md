@@ -72,6 +72,25 @@ Qué hace distinta a esta app y por qué lo elegí.
 **Dónde:** en `css/styles.css`, con variables CSS.
 
 **Por qué:** paleta proporcionada con la IA con estilo retro. Fuentes: "DM Serif Display" para los títulos y "Work Sans" para el texto. Con variables CSS cambio toda la paleta desde un solo sitio y tengo una versión para cada modo. En el modo oscuro no me limité a invertir fondo y texto: aclaré algunos colores de acento para que se leyeran bien sobre fondo oscuro.
+
+### API de TMDB
+**Dónde:** en `js/api.js` (llamadas) y `js/config.js` (clave y URLs).
+
+**Por qué:** es gratuita para uso personal y educativo, devuelve los datos en español (`language=es-ES`) y tiene un endpoint de "Dónde verla" (`/movie/{id}/watch/providers`) que necesito para mi diferenciativo. La alternativa era OMDb, pero no tiene datos de plataformas.
+
+Para obtener la clave me registré en TMDB y la solicité como uso personal para un sitio web. Las URLs base las saqué de la documentación oficial de TMDB y las comprobé con el endpoint `/configuration`, que devuelve la URL base de las imágenes y los tamaños disponibles.
+
+### Archivo de configuración (config.js)
+**Dónde:** `js/config.js`, `js/config.example.js` y `.gitignore`.
+
+**Por qué:** separo la clave y las URLs de la API en su propio archivo para cambiarlas desde un solo sitio.
+Al principio puse `config.js` en `.gitignore` para no subir la clave a GitHub. Pero el proyecto tiene que estar desplegado, y la web publicada necesita ese archivo para funcionar, así que lo incluí. Mantengo `config.example.js` como plantilla para que se vea qué datos hacen falta.
+
+Las constantes que contiene:
+- `URL_BASE`: dirección de la API (versión 3). Todas las peticiones empiezan por ahí.
+- `URL_IMAGENES`: la API no devuelve la imagen completa, solo un trozo de ruta (`poster_path`). Hay que juntarla con esta URL, que incluye el tamaño (`w500`).
+- `IDIOMA` y `REGION`: para recibir los datos en español y las plataformas de España.
+
 ## Uso de IA
 
 ### Dónde he usado IA y por qué
@@ -88,10 +107,16 @@ Le pedí a la IA que me guiara paso a paso para montarlo, de forma sencilla y us
 **Estructura base del proyecto**
 La IA generó las carpetas, los 3 HTML con la estructura de Bootstrap y los archivos JS vacíos con comentarios. La usé para empezar con una organización clara y dedicar mi tiempo a la parte de JavaScript y al diseño.
 
+**Elección y configuración de la API**
+Le pedí a la IA que me recomendara una API y me explicara por qué. Me guió en el registro en TMDB (qué tipo de uso elegir y qué clave copiar) y en cómo crear `config.js` a partir de la plantilla. También le pregunté de dónde salían las URLs base, y me enseñó a comprobarlas yo misma en la documentación y con el endpoint `/configuration`.
+
 ### Dónde NO he usado IA y por qué
 
--
+- **Registro en TMDB y configuración de la clave:** lo hice yo siguiendo los pasos.
+- **Comprobar que la API funciona:** probé yo los endpoints en el navegador. Cuando me dio el error "Invalid API key", revisé la clave hasta encontrar el fallo y conseguir que funcionara.
+- **Nombre de la app:** la IA me dio varias ideas y elegí "Peli & Manta".
+
 
 ## Dónde falla mi proyecto
 
--
+- La clave de la API de TMDB es visible en la web desplegada: está en `js/config.js` y cualquiera puede verla con las herramientas de desarrollador. En una web solo de frontend esto no se puede evitar; la solución sería un backend que hiciera las peticiones a TMDB. Lo asumo porque la clave solo da acceso de lectura a datos públicos y se puede regenerar en cualquier momento.
