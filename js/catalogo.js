@@ -58,7 +58,7 @@ async function iniciar() {
     mensaje.classList.remove("d-none");
 
     try {
-        peliculas = await obtenerVariasPaginas(1);
+        peliculas = await obtenerVariasPaginas(5);
         console.log(peliculas); //Para ver qué llega (lo quitaremos después)
 
         mensaje.classList.add("d-none"); //Ya cargó: ocultamos el mensaje
