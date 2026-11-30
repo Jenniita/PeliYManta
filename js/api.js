@@ -1,15 +1,8 @@
 // =========================================================
-// API: todas las llamadas a TMDB
-// Lo usan las 3 páginas, por eso va en un archivo aparte.
+// API: constantes y llamadas a TMDB
+// Lo usa el catálogo. Las funciones no capturan errores:
+// los lanzan con throw para que los gestione quien las llama.
 // =========================================================
-
-// Obtener películas para el catálogo (populares, por ejemplo) (HECHO)
-
-// Buscar películas por título
-
-// Obtener el detalle de una película por su id
-
-// Obtener dónde ver una película (/movie/{id}/watch/providers)
 
 //CONSTANTES 
 
@@ -63,4 +56,28 @@ async function obtenerVariasPaginas(cantidad) { //cantidad son el numero de pagi
     }
 
     return todas; //Cuando el bucle temina, devuelve todas las paginas juntas
+
+}
+
+//Función para pedir los generos
+async function obtenerGeneros(params) {
+
+    //constante de la url que pide los generos a la API
+    const url = `${URL_BASE}/genre/movie/list?api_key=${API_KEY}&language=${IDIOMA}`
+
+    //respuesta
+    const respuesta = await fetch(url)
+
+    //Igual que en las otras funciones, si la respuesta no es la que esperamos, lanzamos un mensaje
+
+    if(!respuesta.ok){
+        throw new Error (`Error ${respuesta.status} al cargar los generos`)
+    }
+
+    //guardamos los datos de la respuesta
+
+    const datos = await respuesta.json()
+
+    return datos.genres; //Array de id y nombre
+
 }
