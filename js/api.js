@@ -60,7 +60,7 @@ async function obtenerVariasPaginas(cantidad) { //cantidad son el numero de pagi
 }
 
 //Función para pedir los generos
-async function obtenerGeneros(params) {
+async function obtenerGeneros() {
 
     //constante de la url que pide los generos a la API
     const url = `${URL_BASE}/genre/movie/list?api_key=${API_KEY}&language=${IDIOMA}`

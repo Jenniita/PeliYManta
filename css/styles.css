@@ -1,34 +1,62 @@
 /* =========================================================
-   ESTILOS PROPIOS
+   ESTILOS PROPIOS — Peli & Manta
+   Estética: revista / catálogo de cine impreso.
    Este archivo se carga DESPUÉS de Bootstrap, así que lo que
    pongas aquí puede sobrescribir sus estilos.
+
+   La paleta de TODA la aplicación se cambia en los
+   apartados 2 y 3 (variables CSS). Nada más usa colores fijos.
    ========================================================= */
 
-/* 1. Tipografías (iguales en los dos modos) */
+/* 1. Tipografías y medidas (iguales en los dos modos) */
 :root {
-  --fuente-titulos: "DM Serif Display", Serif; 
-  --fuente-texto: "Work Sans";   /* Cambia por la que elijas */
+  --fuente-titulos: "DM Serif Display", Georgia, serif; /* titulares de revista */
+  --fuente-texto: "Work Sans", system-ui, sans-serif;   /* texto de lectura */
+  --fuente-rotulos: "Bebas Neue", "Work Sans", sans-serif; /* rótulos, notas y etiquetas */
+
+  --sombra-poster: 6px 8px 0 rgba(0, 0, 0, 0.28); /* sombra "de papel" de los pósters */
+  --sombra-bloque: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 
-/* 2. Paleta MODO CLARO
-   (valores de ejemplo: paleta A "Taquilla retro") */
+/* 2. Paleta MODO CLARO ("papel de revista") */
 [data-bs-theme="light"] {
-  --color-fondo: #F2E8D5;
-  --color-superficie: #FFFFFF;
-  --color-texto: #1C1A17;
-  --color-principal: #7A1F2B;
+  --color-fondo: #F2E8D5;      /* papel crema */
+  --color-superficie: #FBF6EC; /* papel más claro: inputs, modal */
+  --color-texto: #1C1A17;      /* tinta */
+  --color-texto-suave: #5A5247;
+  --color-principal: #7A1F2B;  /* granate: titulares y elementos activos */
   --color-secundario: #2F5D62;
-  --color-acento: #D9A441;
+  --color-acento: #D9A441;     /* dorado: notas y detalles */
+  --color-sobre-acento: #1C1A17;
+  --color-linea: #1C1A17;      /* filetes y bordes de revista */
+
+  /* Colores de sección por género (preparados para el modo revista) */
+  --genero-ciencia-ficcion: #4A3B5C;
+  --genero-crimen: #1E2240;
+  --genero-aventura: #7A3410;
+  --genero-terror: #7A1F1F;
+  --genero-comedia: #7A5200;
+  --genero-animacion: #1F5C5A;
 }
 
-/* 3. Paleta MODO OSCURO */
+/* 3. Paleta MODO OSCURO ("revista de noche") */
 [data-bs-theme="dark"] {
   --color-fondo: #1C1A17;
   --color-superficie: #2A2723;
   --color-texto: #F2E8D5;
-  --color-principal: #C2485A;
+  --color-texto-suave: #B9AF9F;
+  --color-principal: #E07A88;  /* más claro que en modo claro para que se lea sobre fondo oscuro */
   --color-secundario: #5E9A9F;
   --color-acento: #D9A441;
+  --color-sobre-acento: #1C1A17;
+  --color-linea: #F2E8D5;
+
+  --genero-ciencia-ficcion: #9C86B8;
+  --genero-crimen: #8C96D4;
+  --genero-aventura: #D98A55;
+  --genero-terror: #E07070;
+  --genero-comedia: #D9A441;
+  --genero-animacion: #5FB3AE;
 }
 
 /* 4. Conectar tus variables con las de Bootstrap
@@ -37,26 +65,287 @@
   --bs-body-bg: var(--color-fondo);
   --bs-body-color: var(--color-texto);
   --bs-body-font-family: var(--fuente-texto);
+  --bs-emphasis-color: var(--color-texto);
+  --bs-secondary-color: var(--color-texto-suave);
+  --bs-border-color: var(--color-linea);
+  --bs-link-color: var(--color-principal);
+  --bs-link-hover-color: var(--color-texto);
+  --bs-border-radius: 0;       /* revista: esquinas rectas */
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-focus-ring-color: color-mix(in srgb, var(--color-principal) 35%, transparent);
 }
 
 /* 5. Base (títulos, enlaces) */
 h1, h2, h3, h4, h5, h6,
 .navbar-brand {
   font-family: var(--fuente-titulos);
+  font-weight: 400; /* DM Serif Display solo tiene un peso */
 }
 
 a {
   color: var(--color-principal);
 }
 
+/* Título de cada página como cabecera de sección de revista */
+main > h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
 /* 6. Header y navegación */
+header {
+  border-bottom: 4px double var(--color-linea); /* filete doble bajo la portada, a todo el ancho como el pie */
+}
+
+header .navbar {
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: var(--color-texto);
+}
+
+.navbar .nav-link {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-texto);
+}
+
+.navbar .nav-link.active {
+  color: var(--color-texto);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--color-principal); /* subrayado del enlace activo */
+}
+
+#btn-tema {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-texto);
+  border-color: var(--color-linea);
+  border-radius: 999px;
+}
+
+#btn-tema:hover {
+  background-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+/* Cabecera tipo portada de revista */
+.portada {
+  text-align: center;
+  padding: 2rem 0 1.25rem;
+}
+
+.portada-numero {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-principal);
+}
+
+.portada-nombre {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.portada-nombre span {
+  font-style: italic;
+  color: var(--color-principal);
+}
+
+.portada-lema {
+  margin: 0.75rem 0 0;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.125rem;
+}
 
 /* 7. Catálogo y tarjetas */
 
+/* Barra de búsqueda y filtros entre filetes */
+#filtros {
+  margin-left: 0;  /* .row tiene márgenes negativos: así los filetes miden lo mismo que el contenido */
+  margin-right: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.form-control,
+.form-select {
+  min-height: 44px;
+  background-color: var(--color-superficie);
+  border-color: var(--color-linea);
+  color: var(--color-texto);
+}
+
+#buscador::placeholder {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  color: var(--color-texto-suave);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-principal);
+}
+
+/* Mensajes de carga / error / sin resultados */
+#mensaje {
+  padding: 2rem 0;
+  text-align: center;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+/* Tarjeta tipo ficha de catálogo: sin caja, póster con sombra y datos debajo */
+.tarjeta {
+  position: relative; /* para colocar la nota en la esquina */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.tarjeta .card-img-top {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: var(--sombra-poster);
+  transition: transform 0.2s ease;
+}
+
+.tarjeta:hover .card-img-top {
+  transform: translate(-3px, -3px); /* el póster "se levanta" del papel */
+}
+
+.tarjeta .card-body {
+  padding: 0.9rem 0 0;
+}
+
+.tarjeta .card-title {
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--color-principal);
+}
+
+/* Géneros: línea pequeña en versalitas */
+.tarjeta .card-text:first-of-type {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+/* Nota: etiqueta en la esquina superior del póster, como en el catálogo de referencia */
+.tarjeta .card-text:last-of-type {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--fuente-rotulos);
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  background-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+/* Botón de favorito (cuando lo añadas a la tarjeta con data-accion="favorito") */
+.tarjeta [data-accion="favorito"] {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  color: var(--color-principal);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
 /* 8. Pop-up (detalle no semántico) */
+.modal-content {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-linea);
+  box-shadow: var(--sombra-bloque);
+}
+
+.modal-header {
+  border-bottom: 4px double var(--color-linea);
+}
+
+.modal-title {
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+}
 
 /* 9. Página de detalle (detalle semántico) */
 
-/* 10. Mis listas */
+/* 10. Mis listas (favoritos.html) */
+#resumen {
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#resumen strong {
+  display: block;
+  font-family: var(--fuente-rotulos);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-principal);
+}
+
+#sin-favoritas p {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.5rem;
+}
+
+/* Botones secundarios de la app con aire editorial */
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-texto);
+  --bs-btn-border-color: var(--color-linea);
+  --bs-btn-hover-bg: var(--color-texto);
+  --bs-btn-hover-border-color: var(--color-texto);
+  --bs-btn-hover-color: var(--color-fondo);
+  --bs-btn-active-bg: var(--color-texto);
+  --bs-btn-active-color: var(--color-fondo);
+}
+
+/* Pie como cierre de revista */
+footer {
+  border-top: 4px double var(--color-linea);
+  color: var(--color-texto-suave);
+}
 
 /* 11. Responsive (si Bootstrap no basta) */
+@media (max-width: 575.98px) {
+  .portada {
+    padding-top: 1.25rem;
+  }
+
+  .portada-numero {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+  }
+
+  .tarjeta .card-title {
+    font-size: 1rem;
+  }
+}
