@@ -10,7 +10,7 @@
   <!-- Tema claro/oscuro: va en el <head> para evitar el parpadeo -->
   <script src="js/tema.js"></script>
 
-  <!-- Bootstrap 5.3.8 (CSS) -->
+  <!-- Estilos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Fuentes -->
@@ -19,6 +19,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=favorite" />
+
+  <!-- Scripts propios: con defer, para ponerlos al principio -->
+
+  <script src="js/api.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/catalogo.js" defer></script>
 
   <!-- Estilos propios (siempre DESPUÉS de Bootstrap) -->
   <link rel="stylesheet" href="css/styles.css">
@@ -26,54 +34,69 @@
 
 <body class="d-flex flex-column min-vh-100">
 
-  <!-- ===== CABECERA ===== -->
+  <!-- ===== HEADER ===== -->
   <header>
-    <nav class="navbar navbar-expand-md">
+    <nav class="navbar navbar-expand-lg border-bottom">
+      <!-- La clase container, limita el ancho -->
       <div class="container">
-        <a class="navbar-brand" href="index.html">Peli y Manta</a>
-
+        <!-- El ancore de Peli y Manta, que lleva a la pagina inicial, la del catalogo -->
+        <a class="navbar-brand fs-4" href="index.html">Peli y Manta</a>
+        <!-- Esto es el menu hamburguesa, se ve solo en el movil -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
           aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
-
+        <!-- Este div, al tener collapse, hace que lo de dentro, se esconda en el movil -->
         <div class="collapse navbar-collapse" id="menu-principal">
-          <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+          <!-- Enlaces, de catalogo y favoritos -->
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html">Catálogo</a>
+              <a class="nav-link active text-uppercase small fw-semibold" aria-current="page"
+                href="index.html">Catálogo</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="favoritos.html">Favoritos</a>
-            </li>
-            <li class="nav-item">
-              <button id="btn-tema" class="btn btn-sm btn-outline-secondary" type="button"
-                aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+              <a class="nav-link text-uppercase small" href="favoritos.html">Favoritos</a>
             </li>
           </ul>
+          <!-- Boton para cambiar de modo oscuro a claro -->
+          <div class="d-flex ms-lg-2">
+            <button id="btn-tema" class="btn btn-sm btn-outline-secondary rounded-pill text-uppercase" type="button"
+              aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+          </div>
         </div>
       </div>
     </nav>
+
     <!-- Cabecera tipo portada de revista (solo estética) -->
-    <div class="container portada">
-      <p class="portada-numero">Nº 01 · Diciembre 2026 · Edición de sofá</p>
-      <p class="portada-nombre">Peli <span>&amp;</span> Manta</p>
-      <p class="portada-lema">La revista de cine para ver desde el sofá</p>
+    <div class="container text-center pt-3 pt-md-4 pb-3">
+      <p class="small text-uppercase fw-semibold color-principal mb-1">Nº 01 · Diciembre 2026 · Edición de sofá</p>
+      <p class="display-1 fuente-titulos m-0">Peli <span class="fst-italic color-principal">&amp;</span> Manta</p>
+      <p class="fuente-titulos fst-italic fs-5 mt-2 mb-0">La revista de cine para ver desde el sofá</p>
     </div>
   </header>
 
   <!-- ===== CONTENIDO ===== -->
   <main class="container flex-grow-1 py-4">
 
-    <h1 class="mb-4">Catálogo</h1>
+    <!-- Título de la página con su entradilla, como la cabecera de sección de una revista -->
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+      <div>
+        <p class="small text-uppercase fw-semibold color-principal mb-1">Sección · En cartelera</p>
+        <h1 class="display-5 mb-0">Catálogo</h1>
+      </div>
+      <p class="fuente-titulos fst-italic fs-5 text-body-secondary mb-0">Las películas del número, en el orden que
+        elijas</p>
+    </div>
 
     <!-- Buscador y filtros -->
-    <section id="filtros" class="row g-2 mb-4" aria-label="Buscar y filtrar películas">
+    <section id="filtros" class="row g-2 mx-0 py-3 border-top" aria-label="Buscar y filtrar películas">
       <div class="col-12 col-md-6">
-        <label for="buscador" class="visually-hidden">Buscar película</label>
+        <!-- Buscador -->
+        <label for="buscador" class="form-label small text-uppercase fw-semibold">Buscar título</label>
         <input type="search" id="buscador" class="form-control" placeholder="Buscar por título...">
       </div>
       <div class="col-6 col-md-3">
-        <label for="filtro-genero" class="visually-hidden">Género</label>
+        <label for="filtro-genero" class="form-label small text-uppercase fw-semibold">Sección</label>
         <!-- En el select del filtro genero, no vamos a escribir mano a mano los generos, sino que nos los vamos a traer de la API con el JS -->
         <select id="filtro-genero" class="form-select">
           <!-- Aqui ponemos en el value "Todos" para que en el estado de generoActivo, cuando sea "Todos" muestre todos los generos. -->
@@ -83,43 +106,50 @@
       </div>
       <div class="col-6 col-md-3">
         <!-- Select para filtrar por orden, nota y fecha -->
-        <label for="orden" class="visually-hidden">Ordenar</label>
+        <label for="orden" class="form-label small text-uppercase fw-semibold">Ordenar por</label>
         <select id="orden" class="form-select">
           <option value="popularidad">Más populares</option>
           <option value="nota">Mejor valoradas</option>
           <option value="fecha">Más recientes</option>
         </select>
       </div>
+
+
     </section>
+
+    <!-- Separador decorativo: línea con adorno en el centro -->
+    <div class="d-flex align-items-center gap-3 mb-4" aria-hidden="true">
+      <span class="flex-grow-1 border-top"></span>
+      <span class="color-principal">✦</span>
+      <span class="flex-grow-1 border-top"></span>
+    </div>
 
     <!-- Mensajes de estado (cargando, error, sin resultados) -->
-    <div id="mensaje" class="d-none" role="status"></div>
+    <div id="mensaje" class="d-none text-center py-4 fs-5 fst-italic fuente-titulos" role="status"></div>
 
-    <!-- Catálogo: las tarjetas se pintan desde JS.
+    <!-- Section Catálogo: las tarjetas se pintan desde JS, en catalogo.js.
          Un solo listener aquí (delegación de eventos). -->
-    <section id="catalogo" class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-5 g-3" aria-label="Películas">
-
-      <!-- EJEMPLO de tarjeta (se generará desde JS):
-      <div class="col">
-        <article class="card h-100 tarjeta" data-id="550">
-          <img src="..." class="card-img-top" alt="Póster de ...">
-          <div class="card-body">
-            <h2 class="card-title h6">Título</h2>
-            <p class="card-text small mb-1">Drama · Comedia</p>
-            <p class="card-text small">★ 7.8</p>
-          </div>
-          <button class="btn btn-sm" data-accion="favorito" aria-label="Marcar como favorita">♡</button>
-        </article>
-      </div>
-      -->
-
+    <section id="catalogo" class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-5 gx-3 gy-4"
+      aria-label="Películas">
     </section>
+
+    <!-- Boton para cargar más peliculas, con el texto centrado y margen arriba -->
+
+    <div class="text-center mt-2">
+      <button id="boton-mas" type="button" class="btn btn-sm btn-outline-secondary rounded-pill text-uppercase">Cargar
+        más</button>
+    </div>
+
+    <!-- Remate decorativo de final de sección, como en las revistas -->
+    <p class="text-center fuente-titulos fs-4 color-principal mt-4 mb-0" aria-hidden="true">— ✦ ✦ ✦ —</p>
+
+
   </main>
 
   <!-- El detalle NO semántico (pop-up/modal) se crea entero desde JS -->
 
   <!-- ===== PIE ===== -->
-  <footer class="py-3 mt-auto">
+  <footer class="py-3 mt-auto text-body-secondary">
     <div class="container small">
       <p class="mb-0">Datos de películas proporcionados por TMDB. Este producto usa la API de TMDB pero no está avalado
         ni certificado por TMDB.</p>
@@ -129,11 +159,7 @@
   <!-- Bootstrap 5.3.8 (JS + Popper) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Scripts propios: el orden importa -->
- 
-  <script src="js/api.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/catalogo.js"></script>
+
 </body>
 
 </html>

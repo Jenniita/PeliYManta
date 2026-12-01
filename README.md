@@ -53,8 +53,12 @@ Para obtener la clave me registré en TMDB y la solicité como uso personal para
 
 Las constantes son:
 - `URL_BASE`: dirección de la API (versión 3). Todas las peticiones empiezan por ahí.
-- `URL_IMAGENES`: la API no devuelve la imagen completa, solo un trozo de ruta (`poster_path`). Hay que juntarla con esta URL, que incluye el tamaño (`w500`).
+- `URL_IMAGENES`: la API no devuelve la imagen completa, solo un trozo de ruta (`poster_path`). Hay que juntarla con esta URL, que incluye el tamaño (`[w342]`).
+
+**Tamaño de las imágenes**
+**Por qué:** al principio pedía los pósters en `w500`, pero el catálogo carga muchas películas a la vez y la página tardaba en mostrarse. He reducido el tamaño a `[w342]`, que es suficiente para el tamaño al que se ven las tarjetas, y así todo carga más rápido.
 - `IDIOMA` y `REGION`: para recibir los datos en español y las plataformas de España.
+
 **fetch con async/await**
 **Dónde:** `obtenerPeliculas()` en `js/api.js` e `iniciar()` en `js/catalogo.js`.
  
@@ -102,7 +106,16 @@ Los datos que llegan de la API se guardan en el estado y nunca se modifican: par
 **Bootstrap 5**
 **Dónde:** en las 2 pantallas (navbar, rejilla, formularios y botones).
  
-**Por qué:** para la estructura y el responsive sin tener que escribirlo todo a mano. Los colores y las fuentes los defino yo en `styles.css`, para que la web no tenga el aspecto típico de Bootstrap.
+**Por qué:** para la estructura y el responsive, sin tener que escribirlo todo a mano. Todo el responsive se hace con las clases de Bootstrap (`row`, `col-*`, `col-md-*`…), sin `@media` en mi CSS, para no mantener dos sistemas a la vez. Los colores y las fuentes los defino yo en `styles.css`, para que la web no tenga el aspecto típico de Bootstrap.
+
+## CSS propio reducido al mínimo
+- Todo lo que se podía hacer con utilidades de Bootstrap (márgenes, padding,
+  colores de texto, alineación, flex) ha pasado a clases en el HTML.
+- En `style.css` solo dejo lo que Bootstrap no cubre: la paleta
+  "Ranking en tinta" (tinta, crema y granate como único color de acento)
+  y la tipografía.
+
+
  
 ## Tabla de métodos de array
  

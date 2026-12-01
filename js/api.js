@@ -8,7 +8,7 @@
 
 const API_KEY = '611856e8455c90dfef0ccbf6ee7d9e58'; //API de mi TMDB
 const URL_BASE = 'https://api.themoviedb.org/3'; //Cogida de la documentación de TMDB
-const URL_IMAGENES = 'https://image.tmdb.org/t/p/w500'; //Cogida de la documentación de TMDB
+const URL_IMAGENES = 'https://image.tmdb.org/t/p/w342'; //Cogida de la documentación de TMDB
 const IDIOMA = 'es-ES';
 const REGION = 'ES'; // Para "Dónde verla" (plataformas en España)
 
@@ -16,6 +16,7 @@ const REGION = 'ES'; // Para "Dónde verla" (plataformas en España)
 
 // Decisión: <async/await>
 
+//Llamada a la API
 //Funcion para obtener las peliculas. ASYNC avisa que dentro hay operaciones que tardan. Sin el async NO podemos usar AWAIT
 async function obtenerPeliculas(pagina) { //pagina es el parametro, para que esta funcion sirva para cualquier pagina, sin necesidad de repetir el codigo
 

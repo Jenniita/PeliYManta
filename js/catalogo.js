@@ -38,6 +38,7 @@ const buscador = document.querySelector("#buscador")
 const orden = document.querySelector("#orden")
 
 
+
 // -------------- GENEROS ----------------
 
 //Para traducir los numeros a nombres en los generos
@@ -152,14 +153,17 @@ function renderizar() {
 
         //card con las clases de bootstrap. "tarjeta" es clase propia, para luego encontrarla con closest para darle estilos. data-id guarda el id de la pelicula en la tarjeta. Se usará para el detalle y añadirla a favoritos. El h2 tiene la clase h6 para que esteticamente se vea con las propiedades de un h6, aunque semanticamente es un h2. El tofixed es para redondear a dos decimales, para la puntuacion media.
         tarjeta.innerHTML = `
-            <article class="card h-100 tarjeta" data-id="${id}">
-                <img src="${imagen}" class="card-img-top" alt="Póster de ${title}">
-                <div class="card-body">
-                    <h2 class="card-title h6">${title}</h2>
-                    <p class="card-text small mb-1">${obtenerNombresGeneros(genre_ids)}</p>
-                    <p class="card-text small">★ ${vote_average.toFixed(1)}</p>
-                </div>
-            </article>`;
+            <article class="card h-100 tarjeta border-0 bg-transparent" data-id="${id}">
+                 <img src="${imagen}" class="card-img-top shadow" alt="Póster de ${title}">
+                <button id="boton-like" type="button" class="btn btn-icon btn-dark rounded-circle p-2 d-flex align-items-center justify-content-center position-absolute top-0 start-0 m-2" aria-label="Añadir ${title} a favoritos">
+                    <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="img/favorito.svg#favorito"></use></svg>
+                </button>
+                  <div class="card-body px-0 pb-0">
+                     <h2 class="card-title h6">${title}</h2>
+                     <p class="card-text small text-uppercase text-body-secondary mb-1">${obtenerNombresGeneros(genre_ids)}</p>
+                     <p class="card-text badge nota fuente-rotulos fs-6 position-absolute top-0 end-0">★ ${vote_average.toFixed(1)}</p>
+                     </div>
+                </article>`;
 
         catalogo.appendChild(tarjeta); //Metemos la tarjeta en el catalogo
     });
@@ -167,22 +171,24 @@ function renderizar() {
 
 // -------------- EVENTOS ----------------
 
-//Evento para el filtro de generos, el select, por eso tiene un change, para que funcione cuando se cambie la opcion
+//Evento para el FILTRO GENEROS, -Seccion- , por eso tiene un CHANGE, para que funcione cuando se cambie la opcion
 
 filtroGenero.addEventListener("change", () => {
     generoActivo = filtroGenero.value //Guardamos en el estado generoActivo el valor del filtro elegido
     renderizar() //Y renderizamos
 })
 
-//Evento para el input, para la busqueda
+//Evento para el INPUT, para la busqueda
+
 buscador.addEventListener("input", () => {
     //Aplicamos en el estado de textoBusqueda, el valor, es decir el texto, que haya en el buscador, y le aplicamos trim para quitar los espacios del principio y del final
     textoBusqueda = buscador.value.trim()
     renderizar() //Y llamamos a la funcion de renderizar, porque sino, es que no renderiza
 })
 
-orden.addEventListener("change", ()=>{
-    ordenActivo = orden.value
+//Evento para el SELECT "Ordenar por" que cambia el ORDEN 
+orden.addEventListener("change", () => {
+    ordenActivo = orden.value //guardamos en el estado el valor del filtro de orden
     renderizar()
 })
 
@@ -205,7 +211,7 @@ async function iniciar() { //es async porque dentro usa await
         selectGeneros()
 
         //Pedimos las peliculas, con la funcion de obtener varias paginas, y las paginas que queremos obtener, para que nos den varias peliculas
-        peliculas = await obtenerVariasPaginas(5);
+        peliculas = await obtenerVariasPaginas(1);
         console.log(peliculas); //Para ver qué llega (lo quitaremos después)
 
         mensaje.classList.add("d-none"); //Cuando cargan, volvemos a ocultar el mensaje de "cargando peliculas..."

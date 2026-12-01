@@ -25,66 +25,82 @@
 
   <!-- ===== CABECERA ===== -->
   <header>
-    <nav class="navbar navbar-expand-md">
+    <nav class="navbar navbar-expand-lg border-bottom">
       <div class="container">
-        <a class="navbar-brand" href="index.html">Peli y Manta</a>
-
+        <a class="navbar-brand fs-4" href="index.html">Peli y Manta</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
           aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="collapse navbar-collapse" id="menu-principal">
-          <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
             <li class="nav-item">
-              <a class="nav-link" href="index.html">Catálogo</a>
+              <a class="nav-link text-uppercase small" href="index.html">Catálogo</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="favoritos.html">Favoritos</a>
-            </li>
-            <li class="nav-item">
-              <button id="btn-tema" class="btn btn-sm btn-outline-secondary" type="button"
-                aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+              <a class="nav-link active text-uppercase small fw-semibold" aria-current="page"
+                href="favoritos.html">Favoritos</a>
             </li>
           </ul>
+          <div class="d-flex ms-lg-2">
+            <button id="btn-tema" class="btn btn-sm btn-outline-secondary rounded-pill text-uppercase" type="button"
+              aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+          </div>
         </div>
       </div>
     </nav>
     <!-- Cabecera tipo portada de revista (solo estética) -->
-    <div class="container portada">
-      <p class="portada-numero">Nº 01 · Diciembre 2026 · Edición de sofá</p>
-      <p class="portada-nombre">Peli <span>&amp;</span> Manta</p>
-      <p class="portada-lema">La revista de cine para ver desde el sofá</p>
+    <div class="container text-center pt-3 pt-md-4 pb-3">
+      <p class="small text-uppercase fw-semibold color-principal mb-1">Nº 01 · Diciembre 2026 · Edición de sofá</p>
+      <p class="display-1 fuente-titulos m-0">Peli <span class="fst-italic color-principal">&amp;</span> Manta</p>
+      <p class="fuente-titulos fst-italic fs-5 mt-2 mb-0">La revista de cine para ver desde el sofá</p>
     </div>
   </header>
 
   <!-- ===== CONTENIDO ===== -->
   <main class="container flex-grow-1 py-4">
 
-  <h1 class="mb-4">Favoritos</h1>
+    <!-- Título de la página con su entradilla, como la cabecera de sección de una revista -->
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+      <div>
+        <p class="small text-uppercase fw-semibold color-principal mb-1">Sección · Tu colección</p>
+        <h1 class="display-5 mb-0">Favoritos</h1>
+      </div>
+      <p class="fuente-titulos fst-italic fs-5 text-body-secondary mb-0">Tu colección personal</p>
+    </div>
 
-  <!-- Resumen: se rellena desde JS -->
-  <section id="resumen" class="d-flex flex-wrap gap-4 mb-4" aria-label="Resumen de favoritas">
-    <p class="mb-0">Favoritas: <strong id="total-favoritas">0</strong></p>
-    <p class="mb-0">Puntuación media: <strong id="media-favoritas">–</strong></p>
-  </section>
+    <!-- Resumen: se rellena desde JS -->
+    <section id="resumen" class="d-flex flex-wrap gap-4 mb-4 py-3 border-top text-uppercase small"
+      aria-label="Resumen de favoritas">
+      <p class="mb-0">Favoritas: <strong id="total-favoritas"
+          class="d-block display-6 fuente-rotulos color-principal">0</strong></p>
+      <p class="mb-0">Puntuación media: <strong id="media-favoritas"
+          class="d-block display-6 fuente-rotulos color-principal">–</strong></p>
+    </section>
 
-  <!-- Mensaje cuando no hay favoritas -->
-  <div id="sin-favoritas" class="d-none py-5 text-center">
-    <p class="mb-2">Todavía no tienes favoritas.</p>
-    <a href="index.html" class="btn btn-sm btn-outline-secondary">Ir al catálogo</a>
-  </div>
+    <!-- Separador decorativo: línea con adorno en el centro -->
+    <div class="d-flex align-items-center gap-3 mb-4" aria-hidden="true">
+      <span class="flex-grow-1 border-top"></span>
+      <span class="color-principal">✦</span>
+      <span class="flex-grow-1 border-top"></span>
+    </div>
 
-  <!-- Favoritas (pintadas desde JS). Delegación aquí para el botón de quitar -->
-  <section id="lista-favoritas" class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3"
-    aria-label="Mis películas favoritas">
-  </section>
+    <!-- Mensaje cuando no hay favoritas -->
+    <div id="sin-favoritas" class="d-none py-5 text-center">
+      <p class="mb-2 fs-4 fst-italic fuente-titulos">Todavía no tienes favoritas.</p>
+      <a href="index.html" class="btn btn-sm btn-outline-secondary">Ir al catálogo</a>
+    </div>
 
-  <!-- RETO PERSONAL (más adelante): listas propias, estadísticas por género... -->
-</main>
+    <!-- Favoritas (pintadas desde JS). Delegación aquí para el botón de quitar -->
+    <section id="lista-favoritas" class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 gx-3 gy-4"
+      aria-label="Mis películas favoritas">
+    </section>
+
+    <!-- RETO PERSONAL (más adelante): listas propias, estadísticas por género... -->
+  </main>
 
   <!-- ===== PIE ===== -->
-  <footer class="py-3 mt-auto">
+  <footer class="py-3 mt-auto text-body-secondary">
     <div class="container small">
       <p class="mb-0">Datos de películas proporcionados por TMDB. Este producto usa la API de TMDB pero no está avalado
         ni certificado por TMDB.</p>
@@ -93,7 +109,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-  
+
   <script src="js/api.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/favoritos.js"></script>
