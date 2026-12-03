@@ -7,8 +7,7 @@
   <title>Catálogo | Peli y Manta</title>
   <link rel="icon" href="img/icono.png">
 
-  <!-- Tema claro/oscuro: va en el <head> para evitar el parpadeo -->
-  <script src="js/tema.js"></script>
+  
 
   <!-- Estilos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -21,12 +20,16 @@
     rel="stylesheet">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=favorite" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
   <!-- Scripts propios: con defer, para ponerlos al principio -->
 
+  <script src="js/tema.js" defer></script>
   <script src="js/api.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/catalogo.js" defer></script>
+  <!-- Bootstrap 5.3.8 (JS + Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Estilos propios (siempre DESPUÉS de Bootstrap) -->
   <link rel="stylesheet" href="css/styles.css">
@@ -146,8 +149,6 @@
 
   </main>
 
-  <!-- El detalle NO semántico (pop-up/modal) se crea entero desde JS -->
-
   <!-- ===== PIE ===== -->
   <footer class="py-3 mt-auto text-body-secondary">
     <div class="container small">
@@ -156,8 +157,39 @@
     </div>
   </footer>
 
-  <!-- Bootstrap 5.3.8 (JS + Popper) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Modal de detalle: está vacío, el JS lo rellena al pulsar una tarjeta -->
+  <div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="modal-titulo"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <img id="modal-poster" class="img-fluid shadow" src="" alt="">
+            </div>
+            <div class="col-md-8">
+              <p id="modal-generos" class="small text-uppercase text-body-secondary"></p>
+              <ul class="list-unstyled small">
+                <li><strong>Título original:</strong> <span id="modal-original"></span></li>
+                <li><strong>Estreno:</strong> <span id="modal-estreno"></span></li>
+                <li><strong>Puntuación:</strong> <span id="modal-nota"></span></li>
+              </ul>
+              <button type="button" id="modal-favorito" class="btn btn-outline-secondary rounded-pill mb-3">
+                <i class="bi bi-heart" aria-hidden="true"></i> Favorita
+              </button>
+              <h3 class="fs-5">Sinopsis</h3>
+              <p id="modal-sinopsis"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
 
 
 </body>

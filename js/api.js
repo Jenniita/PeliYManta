@@ -38,28 +38,6 @@ async function obtenerPeliculas(pagina) { //pagina es el parametro, para que est
     return datos.results;
 }
 
-
-// Decisión: bucle for con await, porque espera a que llegue cada página antes de pedir la siguiente (y no forEach, porque no espera a los await y devolvería el array vacío)
-
-//Funcion para obtener varias paginas
-async function obtenerVariasPaginas(cantidad) { //cantidad son el numero de paginas que queremos
-
-    let todas = []; //Aquí vamos juntando las películas de todas las páginas. Empieza vacio y se va llenando
-
-    //Bucle for, empieza en 1 y sigue mientras NO se pase de cantidad, sumando 1 en cada vuelta. Se usa un for y no un forEach porque el for espera a cada await antes de pasar a la siguiente vuelta 
-    for (let pagina = 1; pagina <= cantidad; pagina++) {
-
-        //Pedimos una pagina y esperamos a que llegue
-        const peliculasPagina = await obtenerPeliculas(pagina);
-
-        // Decisión: spread para crear un array nuevo con las anteriores y las nuevas (y no push, porque así no modifico el array anterior)
-        todas = [...todas, ...peliculasPagina]; //El spread saca los elementos de cada array y los mete en uno nuevo. Si "todas" tenia 20 y llegan otras 20, el nuevo tiene 40
-    }
-
-    return todas; //Cuando el bucle temina, devuelve todas las paginas juntas
-
-}
-
 //Función para pedir los generos
 async function obtenerGeneros() {
 
