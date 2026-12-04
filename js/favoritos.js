@@ -21,6 +21,13 @@ const totalFavoritas = document.querySelector("#total-favoritas") //Número de f
 const mediaFavoritas = document.querySelector("#media-favoritas") //Puntuación media
 const sinFavoritas = document.querySelector("#sin-favoritas") //Mensaje cuando no hay ninguna
 
+// -------------- FECHA DE LA PORTADA ----------------
+
+// Decisión: calcular la fecha con Date, para que la portada muestre siempre el mes actual (y no escribirla a mano y tener que cambiarla cada mes)
+const hoy = new Date() //La fecha de hoy
+const mes = hoy.toLocaleDateString("es-ES", { month: "long" }) //Nombre del mes en español: "diciembre"
+document.querySelector("#fecha-portada").textContent = `${mes} ${hoy.getFullYear()}` //"diciembre 2026"
+
 
 // -------------- RENDERIZAR ----------------
 
@@ -58,7 +65,7 @@ function renderizarFavoritos() {
 
         tarjeta.innerHTML = `
             <article class="card h-100 tarjeta border-0 bg-transparent" data-id="${id}">
-                <img src="${imagen}" class="card-img-top shadow" alt="Póster de ${title}">
+                <img src="${imagen}" class="card-img-top shadow" alt="Póster de ${title}" loading="lazy">
                 <div class="card-body px-0 pb-0">
                     <h2 class="card-title h6">${title}</h2>
                     <p class="card-text badge nota fuente-rotulos fs-6 position-absolute top-0 end-0">★ ${vote_average.toFixed(1)}</p>

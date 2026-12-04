@@ -103,6 +103,20 @@ footer {
   color: var(--color-principal);
 }
 
+/* Botón "Cargar más" como entrada de cine: borde discontinuo */
+.boton-entrada {
+  border-style: dashed;
+}
+
+/* Al pasar el ratón por la tarjeta, el título se subraya en granate, como un enlace de revista */
+.tarjeta:hover .card-title {
+  color: var(--color-principal);
+  text-decoration: underline;
+}
+
+
+
+
 
 /* 8. Responsive
    Todo lo responsive se hace con clases de Bootstrap en el HTML:

@@ -7,7 +7,7 @@
   <title>Catálogo | Peli y Manta</title>
   <link rel="icon" href="img/icono.png">
 
-  
+
 
   <!-- Estilos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -43,7 +43,7 @@
       <!-- La clase container, limita el ancho -->
       <div class="container">
         <!-- El ancore de Peli y Manta, que lleva a la pagina inicial, la del catalogo -->
-        <a class="navbar-brand fs-4" href="index.html">Peli y Manta</a>
+        <a class="navbar-brand fs-4" href="index.html">Peli & Manta</a>
         <!-- Esto es el menu hamburguesa, se ve solo en el movil -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
           aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
@@ -72,7 +72,7 @@
 
     <!-- Cabecera tipo portada de revista (solo estética) -->
     <div class="container text-center pt-3 pt-md-4 pb-3">
-      <p class="small text-uppercase fw-semibold color-principal mb-1">Nº 01 · Diciembre 2026 · Edición de sofá</p>
+      <p class="small text-uppercase fw-semibold color-principal mb-1">Nº 01 · <span id="fecha-portada">Diciembre 2026</span> · Edición de sofá</p>
       <p class="display-1 fuente-titulos m-0">Peli <span class="fst-italic color-principal">&amp;</span> Manta</p>
       <p class="fuente-titulos fst-italic fs-5 mt-2 mb-0">La revista de cine para ver desde el sofá</p>
     </div>
@@ -139,8 +139,8 @@
     <!-- Boton para cargar más peliculas, con el texto centrado y margen arriba -->
 
     <div class="text-center mt-2">
-      <button id="boton-mas" type="button" class="btn btn-sm btn-outline-secondary rounded-pill text-uppercase">Cargar
-        más</button>
+      <button id="boton-mas" type="button" class="boton-entrada btn btn-outline-secondary fuente-rotulos fs-4 px-4">Otra
+        sesión</button>
     </div>
 
     <!-- Remate decorativo de final de sección, como en las revistas -->
@@ -149,42 +149,67 @@
 
   </main>
 
-  <!-- ===== PIE ===== -->
-  <footer class="py-3 mt-auto text-body-secondary">
-    <div class="container small">
-      <p class="mb-0">Datos de películas proporcionados por TMDB. Este producto usa la API de TMDB pero no está avalado
-        ni certificado por TMDB.</p>
+  <!-- ===== PIE: como el pie de página de una revista ===== -->
+  <footer class="py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <p class="fuente-titulos fs-3 mb-0">Peli <span class="fst-italic color-principal">&amp;</span> Manta</p>
+        <p class="small text-uppercase fw-semibold mb-0">Nº 01 · Diciembre 2026 · Málaga</p>
+        <p class="fuente-titulos fst-italic text-body-secondary mb-0">Hecho con manta y palomitas</p>
+      </div>
+      <p class="small text-body-secondary border-top pt-3 mb-0">Datos de películas proporcionados por TMDB. Este
+        producto usa la API de TMDB pero no está avalado ni certificado por TMDB.</p>
     </div>
   </footer>
 
-  <!-- Modal de detalle: está vacío, el JS lo rellena al pulsar una tarjeta -->
+  <!-- Modal de detalle con aspecto de ficha de revista. El JS rellena los huecos por su id -->
   <div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content">
+
         <div class="modal-header">
-          <h2 class="modal-title fs-4" id="modal-titulo"></h2>
+          <div>
+            <p class="small text-uppercase fw-semibold color-principal mb-1">Ficha de la película</p>
+            <h2 class="modal-title fs-3" id="modal-titulo"></h2>
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
+
         <div class="modal-body">
-          <div class="row g-3">
+          <div class="row g-4">
+
             <div class="col-md-4">
               <img id="modal-poster" class="img-fluid shadow" src="" alt="">
             </div>
+
             <div class="col-md-8">
-              <p id="modal-generos" class="small text-uppercase text-body-secondary"></p>
-              <ul class="list-unstyled small">
+              <!-- Nota grande, como la puntuación de una crítica -->
+              <p id="modal-nota" class="fuente-rotulos fs-1 color-principal lh-1 mb-2"></p>
+              <p id="modal-generos" class="small text-uppercase text-body-secondary mb-3"></p>
+
+              <ul class="list-unstyled small mb-3">
                 <li><strong>Título original:</strong> <span id="modal-original"></span></li>
                 <li><strong>Estreno:</strong> <span id="modal-estreno"></span></li>
-                <li><strong>Puntuación:</strong> <span id="modal-nota"></span></li>
               </ul>
+
               <button type="button" id="modal-favorito" class="btn btn-outline-secondary rounded-pill mb-3">
                 <i class="bi bi-heart" aria-hidden="true"></i> Favorita
               </button>
-              <h3 class="fs-5">Sinopsis</h3>
-              <p id="modal-sinopsis"></p>
+
+              <!-- Separador decorativo, el mismo que en las páginas -->
+              <div class="d-flex align-items-center gap-3 mb-3" aria-hidden="true">
+                <span class="flex-grow-1 border-top"></span>
+                <span class="color-principal">✦</span>
+                <span class="flex-grow-1 border-top"></span>
+              </div>
+
+              <h3 class="small text-uppercase fw-semibold mb-2">Sinopsis</h3>
+              <p id="modal-sinopsis" class="mb-0"></p>
             </div>
+
           </div>
         </div>
+
       </div>
     </div>
   </div>

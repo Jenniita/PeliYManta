@@ -34,7 +34,7 @@ function leerFavoritos() {
 
 // Decisión: JSON.stringify al guardar, porque localStorage no puede guardar arrays ni objetos, solo texto
 function guardarFavoritos(lista) {
-    localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(lista))
+    localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(lista)) //De array a texto
 }
 
 // Decisión: some para saber si ya está, filter para quitarla y spread para añadirla, sin modificar el array leído (y no push/splice, que lo modifican)

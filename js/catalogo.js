@@ -32,6 +32,13 @@ let ordenActivo = "popularidad"
 const catalogo = document.querySelector("#catalogo"); //section donde se guardarán las peliculas
 const mensaje = document.querySelector("#mensaje"); //div que guardará el mensaje de estado (cargando, error, sin resultados...)
 
+// -------------- FECHA DE LA PORTADA ----------------
+
+// Decisión: calcular la fecha con Date, para que la portada muestre siempre el mes actual (y no escribirla a mano y tener que cambiarla cada mes)
+const hoy = new Date() //La fecha de hoy
+const mes = hoy.toLocaleDateString("es-ES", { month: "long" }) //Nombre del mes en español: "diciembre"
+document.querySelector("#fecha-portada").textContent = `${mes} ${hoy.getFullYear()}` //"diciembre 2026"
+
 //PARA EL FILTRO DE GENERO - El select
 const filtroGenero = document.querySelector("#filtro-genero")
 //PARA EL BUSCADOR 
@@ -208,7 +215,7 @@ function renderizar() {
 
         tarjeta.innerHTML = `
             <article class="card h-100 tarjeta border-0 bg-transparent" data-id="${id}">
-                 <img src="${imagen}" class="card-img-top shadow" alt="Póster de ${title}">
+                 <img src="${imagen}" class="card-img-top shadow" alt="Póster de ${title}" loading="lazy">
                <button type="button" class="boton-like btn btn-dark         rounded-circle p-2 lh-1 d-flex align-items-center   justify-content-center position-absolute top-0 start-0 m-2" aria-label="Añadir ${title} a favoritos">
                 <i class="bi ${iconoCorazon}" aria-hidden="true"></i>
                 </button>
@@ -319,8 +326,8 @@ botonFavoritoModal.addEventListener("click", () => {
 
 async function iniciar() { //es async porque dentro usa await
 
-    //Mostramos el mensaje de carga y le quitamos el display-none (clase de boostrap para ocultar elementos)
-    mensaje.textContent = "Cargando películas...";
+    //Mensaje de carga con el spinner de Bootstrap (el círculo que gira) delante del texto
+    mensaje.innerHTML = `<span class="spinner-border spinner-border-sm color-principal me-2" aria-hidden="true"></span> Cargando películas...`;
     mensaje.classList.remove("d-none");
 
     //try-catch
